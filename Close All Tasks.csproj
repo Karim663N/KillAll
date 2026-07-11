@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>Close_all</RootNamespace>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>closeall_new.ico</ApplicationIcon>
+    <AssemblyName>CloseAllApp</AssemblyName>
+  </PropertyGroup>
+
+  <Target Name="GenerateIcon" BeforeTargets="BeforeBuild">
+    <!-- Run the IconGen tool to produce closeall.ico in the project directory -->
+    <Exec Command="dotnet run --project &quot;$(MSBuildThisFileDirectory)Tools\IconGen\IconGen.csproj&quot; -c $(Configuration) -- &quot;$(MSBuildThisFileDirectory)closeall_new.ico&quot;" />
+  </Target>
+
+  <!-- Ensure files under Tools are not compiled into the main project -->
+  <ItemGroup>
+    <Compile Remove="Tools\**\*.cs" />
+    <EmbeddedResource Remove="Tools\**\*.*" />
+    <None Remove="Tools\**\*.*" />
+  </ItemGroup>
+
+
+
+</Project>
